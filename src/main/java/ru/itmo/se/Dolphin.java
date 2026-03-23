@@ -16,7 +16,8 @@ public class Dolphin extends Creature {
         boolean comparisonByInventions = planet.allowsComparisonByInventions();
 
         long myRelaxations = this.countActivitiesOfType(ActivityType.RELAXATION);
+        long theirInventions = other.countActivitiesOfType(ActivityType.INVENTION);
 
-        return comparisonByInventions && myRelaxations > 0;
+        return comparisonByInventions && myRelaxations > 0 && theirInventions > 0;
     }
 }
