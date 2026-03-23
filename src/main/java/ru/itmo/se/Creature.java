@@ -22,5 +22,15 @@ public abstract class Creature {
                 .count();
     }
 
+    protected boolean isComparisonContextValid(Creature other, Planet planet) {
+        if (planet == null) {
+            return false;
+        }
+        if (!planet.getInhabitants().contains(this) || !planet.getInhabitants().contains(other)) {
+            return false;
+        }
+        return planet.allowsComparisonByInventions();
+    }
+
     public abstract boolean believesIsSmarterThan(Creature other, Planet planet);
 }
