@@ -2,13 +2,15 @@ package ru.itmo.se;
 
 public class Human extends Creature {
     public Human() {
-        super("Человек");
     }
 
     @Override
     public boolean believesIsSmarterThan(Creature other, Planet planet) {
 
         if (planet == null) {
+            return false;
+        }
+        if (!planet.getInhabitants().contains(this) || !planet.getInhabitants().contains(other)) {
             return false;
         }
         boolean comparisonByInventions = planet.allowsComparisonByInventions();
