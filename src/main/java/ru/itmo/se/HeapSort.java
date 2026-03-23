@@ -18,14 +18,14 @@ public class HeapSort {
         }
     }
 
-    void buildMaxHeap(int[] array) {
+    public void buildMaxHeap(int[] array) {
         int n = array.length;
         for (int i = n / 2 - 1; i >= 0; i--) {
             siftDown(array, i, n);
         }
     }
 
-    void siftDown(int[] array, int i, int n) {
+    public void siftDown(int[] array, int i, int n) {
         while (2 * i + 1 < n) {
             int leftChild = 2 * i + 1;
             int rightChild = 2 * i + 2;
