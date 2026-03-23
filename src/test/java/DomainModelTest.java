@@ -81,6 +81,15 @@ public class DomainModelTest {
     }
 
     @Test
+    @DisplayName("Метод performActivity показывает правильное количество активностей")
+    public void testCorrectPerformActivity() {
+        assertEquals(3, human.countActivitiesOfType(ActivityType.INVENTION));
+        assertEquals(0, human.countActivitiesOfType(ActivityType.RELAXATION));
+        assertEquals(0, dolphin.countActivitiesOfType(ActivityType.INVENTION));
+        assertEquals(2, dolphin.countActivitiesOfType(ActivityType.RELAXATION));
+    }
+
+    @Test
     @DisplayName("Метод performActivity игнорирует null")
     public void testActivityNull() {
         Human alien = new Human();
