@@ -17,8 +17,7 @@ public class Human extends Creature {
 
         long myInventions = this.countActivitiesOfType(ActivityType.INVENTION);
         long theirInventions = other.countActivitiesOfType(ActivityType.INVENTION);
-        long theirRelaxations = other.countActivitiesOfType(ActivityType.RELAXATION);
 
-        return comparisonByInventions && myInventions > theirInventions && theirRelaxations > 0;
+        return comparisonByInventions && myInventions > theirInventions;
     }
 }
